@@ -19,7 +19,7 @@ const LEGAL = "e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5 Nxe5", TRAP = "d4 e5 dxe5 Nc6
 
 const GAMBITS = JSON.parse(readFileSync("src/gambits.json", "utf8"));
 const movesOf = (id) => GAMBITS.find((g) => g.id === id).moves;
-const ST = movesOf("stafford-gambit"), VI = movesOf("vienna-gambit"), KG = movesOf("kings-gambit"), SC = movesOf("scotch-gambit"), QG = movesOf("queens-gambit"), SM = movesOf("smith-morra-gambit");
+const ST = movesOf("stafford-gambit"), VI = movesOf("vienna-gambit"), KG = movesOf("kings-gambit"), SC = movesOf("scotch-gambit"), QG = movesOf("queens-gambit"), SM = movesOf("smith-morra-gambit"), DK = movesOf("danish-gambit");
 const numbered = (moves) => moves.split(" ").map((m, i) => (i % 2 ? m : `${i / 2 + 1}. ${m}`)).join(" ");
 
 const PAGES = [
@@ -159,6 +159,20 @@ ${board(SM, "The Smith-Morra Gambit: 3. c3.")}
 <h2>How both sides play</h2>
 <p>White develops with <b>Nf3</b>, <b>Bc4</b> and <b>O-O</b>, and aims at f7 and the open d-file. Black is a pawn up, so the plan is to finish development, keep the pawn and trade pieces.</p>
 ${board(SM + " dxc3 Nxc3", "4. Nxc3: the knight is active and the d-file is open.")}` },
+  { path: "danish-gambit", play: "danish-gambit", name: "Danish Gambit", title: "Danish Gambit: Two Pawns for the Attack",
+    description: "The Danish Gambit is 1. e4 e5 2. d4 exd4 3. c3. See what White gets for the pawns, how Black should give material back, and how to decline.",
+    body: `<h1>Danish Gambit: two pawns for the attack</h1>
+<p class="lead">After <b>1. e4 e5 2. d4 exd4 3. c3</b>, White offers a second pawn to open the centre.</p>
+${board(DK, "The Danish Gambit: 3. c3.")}
+<h2>What White gets</h2>
+<p>If Black takes with <b>3... dxc3</b>, White plays <b>4. Bc4</b>. If Black takes again with <b>4... cxb2</b>, then <b>5. Bxb2</b> leaves White two pawns down with both bishops aimed at the kingside and open lines for the queen and rooks. The compensation is development, not a forced win, so White has to play quickly.</p>
+${board(DK + " dxc3 Bc4 cxb2 Bxb2", "5. Bxb2: two pawns for the bishop pair and the open lines.")}
+<h2>What Black should do</h2>
+<p>Black is two pawns up, so the aim is to give material back at the right moment and finish development. <b>4... d5</b> does both: it opens the light-squared bishop and offers a pawn back.</p>
+${board(DK + " dxc3 Bc4 d5", "4... d5: a pawn back, and the bishop on c8 comes out.")}
+<h2>The safe way to decline</h2>
+<p>Black can decline at once with <b>3... d5</b>, giving the pawn back and reaching a normal position.</p>
+${board(DK + " d5", "3... d5: declining and returning the pawn.")}` },
   { path: "englund-gambit", play: "englund-gambit", name: "Englund Gambit", title: "Englund Gambit: Best Reply and the Trap to Avoid",
     description: "The Englund Gambit is 1. d4 e5. See why White should take the pawn, the queen trap that ends in checkmate, and the move that beats it.",
     body: `<h1>Englund Gambit: the best reply, and the trap to avoid</h1>

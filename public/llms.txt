@@ -12,5 +12,6 @@
 - [What is a brilliant move?](https://chess-coach-bry.pages.dev/brilliant-move)
 - [Englund Gambit](https://chess-coach-bry.pages.dev/englund-gambit)
 - [Smith-Morra Gambit](https://chess-coach-bry.pages.dev/smith-morra-gambit)
+- [Danish Gambit](https://chess-coach-bry.pages.dev/danish-gambit)
 - [Chess gambits to practise](https://chess-coach-bry.pages.dev/gambits)
 - [Ideas and roadmap](https://chess-coach-bry.pages.dev/ideas)
