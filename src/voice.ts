@@ -11,7 +11,14 @@ export function moveClips(san: string): string[] {
   if (bare === "O-O") return ["castles-kingside", ...end];
   if (bare === "O-O-O") return ["castles-queenside", ...end];
   const [move, promotion = null] = bare.split("="), square = move.slice(-2), takes = move.includes("x"), piece = PIECES[move[0]] ?? null;
-  if (piece !== null) return [`${piece}-${takes ? "takes-" : ""}${square}`, ...end];
+  if (piece !== null) {
+    const target = `${piece}-${takes ? "takes-" : ""}${square}`;
+    const origin = move.slice(1, -2).replace("x", "");
+    if (!origin) return [target, ...end];
+    if (origin.length === 2) return ["from", `square-${origin}`, target, ...end];
+    const kind = /[a-h]/.test(origin) ? "file" : "rank";
+    return [`from-${kind}-${origin}`, target, ...end];
+  }
   return [takes ? `pawn-${move[0]}-takes-${square}` : `square-${square}`, ...(promotion === null ? [] : [`to-${PIECES[promotion]}`]), ...end];
 }
 
@@ -27,6 +34,9 @@ const TEMPLATES: { match: RegExp; clips: (a: string) => string[] }[] = [
   { match: new RegExp(`^Try ${SAN}\\.`), clips: (m) => ["try", ...moveClips(m)] },
 ];
 
+// Until the extra clips are recorded, let the browser read the full comment.
+const ORIGIN_CLIPS = new Set(Object.keys(import.meta.glob("/public/voice/from*.mp3")));
+
 /** The clips for a comment, in order. Null when some of it was never recorded. */
 export function script(comment: string): string[] | null {
   const out: string[] = [];
@@ -40,7 +50,7 @@ export function script(comment: string): string[] | null {
     out.push(...(found.i === 0 ? [`hanging-${a}`, ...moveClips(b)] : found.i === 3 ? [...moveClips(a), `takes-a-${b}`] : found.t.clips(a)));
     rest = rest.slice(all.length).trimStart();
   }
-  return out;
+  return out.some((c) => /^from(?:$|-(?:file|rank)-)/.test(c) && !ORIGIN_CLIPS.has(`/public/voice/${c}.mp3`)) ? null : out;
 }
 
 const GAP = 0.05, cache = new Map<string, Promise<AudioBuffer>>();
