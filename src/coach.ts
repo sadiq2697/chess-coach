@@ -25,7 +25,11 @@ const PIECE: Record<string, string> = { N: "knight", B: "bishop", R: "rook", Q: 
 /** Turns notation into words so a voice can read it. */
 export const speakable = (t: string) =>
   t.replace(/O-O-O/g, "castles queenside").replace(/O-O/g, "castles kingside")
-    .replace(/\b([NBRQK])([a-h1-8]?)(x?)([a-h][1-8])/g, (_, p, d, x, q) => `${PIECE[p]} ${d ? d + " " : ""}${x ? "takes " : ""}${q}`)
+    .replace(/\b([NBRQK])([a-h]?[1-8]?)(x?)([a-h][1-8])/g, (_, p, d, x, q) => {
+      if (!d) return `${PIECE[p]} ${x ? "takes " : ""}${q}`;
+      const origin = d.length === 2 ? d : /[a-h]/.test(d) ? `file ${d}` : `rank ${d}`;
+      return `${PIECE[p]} from ${origin} ${x ? "takes" : "to"} ${q}`;
+    })
     .replace(/\b([a-h])x([a-h][1-8])/g, "$1 takes $2").replace(/\+/g, " check").replace(/#/g, " checkmate").replace(/Nooo/, "No")
     .replace(/RO+K\b/, "rook").replace(/QUEE+N\b/, "queen").replace(/BISHO+P\b/, "bishop").replace(/KNI+GHT\b/, "knight");
 

@@ -36,7 +36,12 @@ lines, made = json.load(open(f"{project}/src/voice-lines.json")), 0
 for p in lines["phrases"].values(): made += save(p["id"], [(t, s, False) for t, s in p["say"]])
 for name, text in lines["parts"].items(): made += save(name, [(text, .92 if name in SHORT else 1.1, False)])
 print("phrases done", made, flush=True)
+# Reuse these prefixes with the existing piece and destination clips.
+made += save("from", [("from", .92, False)])
+for r, rank in RANK.items():
+    made += save(f"from-rank-{r}", [(f"{ipa('from rank')} {rank}", 1.05, True)])
 for f in "abcdefgh":
+    made += save(f"from-file-{f}", [(f"{ipa('from file')} {FILE[f]}", 1.05, True)])
     for r in "12345678":
         square = f"{FILE[f]} {RANK[r]}"
         made += save(f"square-{f}{r}", [(square, 1.05, True)])
